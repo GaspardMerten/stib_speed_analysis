@@ -223,8 +223,10 @@ def segment_inputs(direction_id, filtered_stops):
 def line_and_direction_inputs(line_ids, stops):
     col1, col2 = st.columns([1, 2])
     # Input fields
+    line_ids_list = list(line_ids)
+    default_index = line_ids_list.index("60") if "60" in line_ids_list else 0
     with col1:
-        line_name = col1.selectbox("Line", line_ids, index=list(line_ids).index("60"))
+        line_name = col1.selectbox("Line", line_ids, index=default_index)
     # Filter stops dataframe based on line selection
     filtered_stops = stops[stops["lineId"] == line_name]
     # Get unique directions for the selected line
